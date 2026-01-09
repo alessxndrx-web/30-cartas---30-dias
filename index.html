@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartas de Amor Eternas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;700&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Howler/2.2.4/howler.min.js"></script>
+</head>
+<body>
+    <!-- Fondo decorativo con cartas flotantes -->
+    <div class="background-decorations"></div>
+    
+    <!-- Contenedor principal -->
+    <div class="container">
+        <!-- Encabezado -->
+        <header class="header">
+            <h1 class="title">Cartas de Amor Eternas</h1>
+            <p class="subtitle">Descubre 30 mensajes del corazón tocando cada sobre</p>
+            <div class="counter">
+                <span id="opened-count">0</span> de 30 cartas descubiertas
+            </div>
+        </header>
+        
+        <!-- Área de sobres animados -->
+        <main class="main-content">
+            <div class="envelopes-container">
+                <div class="envelopes-track" id="envelopes-track">
+                    <!-- Los sobres se generarán dinámicamente con JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Instrucciones -->
+            <div class="instructions">
+                <div class="instruction-item">
+                    <i class="fas fa-hand-pointer"></i>
+                    <span>Toca un sobre para abrirlo</span>
+                </div>
+                <div class="instruction-item">
+                    <i class="fas fa-redo"></i>
+                    <span>Las cartas se mueven en un ciclo infinito</span>
+                </div>
+                <div class="instruction-item">
+                    <i class="fas fa-heart"></i>
+                    <span>Descubre los 30 mensajes únicos</span>
+                </div>
+                <div class="instruction-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Sigue tu progreso en el contador</span>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Modal para mostrar la carta abierta -->
+        <div class="letter-modal" id="letter-modal">
+            <div class="modal-content">
+                <div class="letter-container">
+                    <div class="envelope-container-modal">
+                        <div class="envelope" id="modal-envelope">
+                            <div class="envelope-flap"></div>
+                            <div class="envelope-body"></div>
+                            <div class="envelope-seal">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="letter-large" id="modal-letter">
+                        <div class="letter-content-large">
+                            <div class="letter-header-large">
+                                <div class="heart-decoration-large">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <h2 class="letter-title-large">Para ti, mi amor</h2>
+                                <div class="letter-number">Carta #<span id="letter-number">1</span></div>
+                            </div>
+                            <div class="letter-body-large">
+                                <div class="paper-texture">
+                                    <p id="letter-text">Cargando mensaje de amor...</p>
+                                </div>
+                            </div>
+                            <div class="letter-footer-large">
+                                <div class="signature-large">Con todo mi amor,</div>
+                                <div class="date-large">Para siempre</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-controls">
+                    <button class="nav-button prev-button" id="prev-button" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                        Anterior
+                    </button>
+                    
+                    <button class="close-button" id="close-button">
+                        <i class="fas fa-times"></i>
+                        Cerrar
+                    </button>
+                    
+                    <button class="nav-button next-button" id="next-button" disabled>
+                        Siguiente
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="modal-overlay" id="modal-overlay"></div>
+        </div>
+        
+        <!-- Audio para efectos de sonido -->
+        <audio id="open-sound" preload="auto">
+            <source src="https://assets.mixkit.co/sfx/preview/mixkit-page-turn-single-1103.mp3" type="audio/mpeg">
+        </audio>
+        
+        <audio id="close-sound" preload="auto">
+            <source src="https://assets.mixkit.co/sfx/preview/mixkit-book-page-1105.mp3" type="audio/mpeg">
+        </audio>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Hecho con <i class="fas fa-heart"></i> para expresar sentimientos eternos</p>
+            <p class="footer-note">30 cartas, 30 mensajes, un amor infinito</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
